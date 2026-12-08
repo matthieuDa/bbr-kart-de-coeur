@@ -40,7 +40,6 @@ if (bandeau) {
   const viewport = bandeau.querySelector('.annonces');
   const track = viewport.querySelector('.annonces-ruban');
   const series = track.firstElementChild;
-  const pause = bandeau.querySelector('.bandeau-pause');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const copy = series.cloneNode(true);
   copy.setAttribute('aria-hidden', 'true');
@@ -58,15 +57,9 @@ if (bandeau) {
     if (running) track.append(copy);
     else copy.remove();
     bandeau.toggleAttribute('data-motion', running);
-    pause.hidden = !running;
     setSpeed();
   }
 
-  pause.addEventListener('click', () => {
-    const paused = bandeau.toggleAttribute('data-pause');
-    pause.setAttribute('aria-pressed', String(paused));
-    pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-  });
   // Tab navigation uses the static, scrollable set of links, in reading order.
   viewport.addEventListener('focusin', event => {
     if (event.target.matches('a:focus-visible')) {
