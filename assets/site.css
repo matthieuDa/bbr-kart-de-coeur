@@ -127,7 +127,6 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .bandeau{background:#a51e17;color:#fff9ed;border-bottom:3px solid #711911}
 .bandeau .wrap{display:flex;align-items:center;gap:clamp(.65rem,1.8vw,1.5rem);min-height:54px}
-.bandeau-label{flex:none;padding:.38rem .63rem;background:#231b17;color:#ffde89;font:var(--race);font-size:1.16rem;letter-spacing:.045em;text-transform:uppercase}
 .annonces{flex:1;min-width:0;container-type:inline-size;overflow-x:auto;scrollbar-width:thin}
 .annonces-ruban,.annonces-serie{display:flex;width:max-content;align-items:center}
 .annonces-serie{min-width:100cqi;justify-content:space-around;flex:none}
@@ -160,7 +159,6 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .race-photos img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center 45%}
 @media(max-width:650px){
  .bandeau .wrap{gap:.5rem;padding-inline:.65rem;min-height:52px}
- .bandeau-label{display:none}
  .annonce{gap:.5rem;font-size:.85rem}
  .annonce strong{display:block;margin:0;font-size:.79rem}
  .partner-list,.race-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
