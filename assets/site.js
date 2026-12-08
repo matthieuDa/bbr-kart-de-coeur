@@ -37,58 +37,46 @@ if (mobileMenu) {
 
 const bandeau = document.querySelector('.bandeau');
 if (bandeau) {
-  const annonces = [...bandeau.querySelectorAll('.annonce')];
-  const controls = bandeau.querySelector('.bandeau-controls');
-  const pause = controls.querySelector('.bandeau-pause');
-  const status = bandeau.querySelector('[role="status"]');
+  const viewport = bandeau.querySelector('.annonces');
+  const track = viewport.querySelector('.annonces-ruban');
+  const series = track.firstElementChild;
+  const pause = bandeau.querySelector('.bandeau-pause');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let active = 0;
-  let exiting;
-  let paused = false;
-  let interval;
+  const copy = series.cloneNode(true);
+  copy.setAttribute('aria-hidden', 'true');
+  copy.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
+  // Keep the visual copy clickable without adding a second keyboard tab order.
+  copy.addEventListener('mousedown', event => event.preventDefault());
 
-  function showNext(manual) {
-    exiting?.removeAttribute('data-exiting');
-    const previous = annonces[active];
-    active = (active + 1) % annonces.length;
-    const annonce = annonces[active];
-    previous.removeAttribute('data-visible');
-    if (!motion.matches) {
-      previous.setAttribute('data-exiting', '');
-      previous.inert = true;
-      exiting = previous;
+  function setSpeed() {
+    // Readable, constant speed even when an announcement changes length.
+    track.style.setProperty('--duree', (series.offsetWidth / 38) + 's');
+  }
+
+  function syncMotion() {
+    const running = !motion.matches && series.children.length > 1;
+    if (running) track.append(copy);
+    else copy.remove();
+    bandeau.toggleAttribute('data-motion', running);
+    pause.hidden = !running;
+    setSpeed();
+  }
+
+  pause.addEventListener('click', () => {
+    const paused = bandeau.toggleAttribute('data-pause');
+    pause.setAttribute('aria-pressed', String(paused));
+    pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
+  });
+  // Tab navigation uses the static, scrollable set of links, in reading order.
+  viewport.addEventListener('focusin', event => {
+    if (event.target.matches('a:focus-visible')) {
+      event.target.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
     }
-    annonce.inert = false;
-    annonce.setAttribute('data-visible', '');
-    if (manual) status.textContent = `Annonce ${active + 1} sur ${annonces.length}. ${annonce.querySelector('span').textContent}`;
-  }
-
-  function syncTimer() {
-    window.clearInterval(interval);
-    pause.hidden = motion.matches;
-    if (paused || motion.matches || document.hidden || bandeau.matches(':hover') || bandeau.contains(document.activeElement)) return;
-    interval = window.setInterval(() => showNext(false), 6500);
-  }
-
-  if (annonces.length > 1) {
-    controls.hidden = false;
-    bandeau.dataset.enhanced = '';
-    bandeau.addEventListener('animationend', event => {
-      if (event.animationName === 'sortie-bandeau') event.target.removeAttribute('data-exiting');
-    });
-    controls.querySelector('.bandeau-next').addEventListener('click', () => showNext(true));
-    pause.addEventListener('click', () => {
-      paused = !paused;
-      pause.setAttribute('aria-pressed', String(paused));
-      pause.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-      syncTimer();
-    });
-    bandeau.addEventListener('pointerenter', syncTimer);
-    bandeau.addEventListener('pointerleave', syncTimer);
-    bandeau.addEventListener('focusin', syncTimer);
-    bandeau.addEventListener('focusout', () => window.setTimeout(syncTimer, 0));
-    document.addEventListener('visibilitychange', syncTimer);
-    motion.addEventListener('change', syncTimer);
-    syncTimer();
-  }
+  });
+  viewport.addEventListener('focusout', event => {
+    if (bandeau.hasAttribute('data-motion') && !viewport.contains(event.relatedTarget)) viewport.scrollLeft = 0;
+  });
+  new ResizeObserver(setSpeed).observe(series);
+  motion.addEventListener('change', syncMotion);
+  syncMotion();
 }

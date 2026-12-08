@@ -126,28 +126,31 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .top{position:relative}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .bandeau{background:#a51e17;color:#fff9ed;border-bottom:3px solid #711911}
-.bandeau .wrap{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.5rem);min-height:57px}
+.bandeau .wrap{display:flex;align-items:center;gap:clamp(.65rem,1.8vw,1.5rem);min-height:54px}
 .bandeau-label{flex:none;padding:.38rem .63rem;background:#231b17;color:#ffde89;font:var(--race);font-size:1.16rem;letter-spacing:.045em;text-transform:uppercase}
-.annonces{display:grid;align-self:stretch;align-items:center;min-width:0;flex:1;overflow:hidden}
-.annonce{grid-area:1/1;display:grid;grid-template-columns:53px minmax(0,auto) minmax(0,1fr);align-items:center;gap:clamp(.45rem,1.5vw,1rem);min-height:46px;padding-block:.28rem;visibility:hidden;text-decoration:none;line-height:1.2;font-size:.95rem;font-weight:700}
-.annonce[data-visible],.annonce[data-exiting]{visibility:visible}
-.annonce:focus-visible{outline-offset:-3px}
+.annonces{flex:1;min-width:0;container-type:inline-size;overflow-x:auto;scrollbar-width:thin}
+.annonces-ruban,.annonces-serie{display:flex;width:max-content;align-items:center}
+.annonces-serie{min-width:100cqi;justify-content:space-around;flex:none}
+.annonce{display:flex;align-items:center;gap:.65rem;min-height:48px;flex:none;padding:.2rem .25rem;text-decoration:none;font-size:.92rem;font-weight:bold;line-height:1.3}
+.annonce::after{content:'';flex:none;width:.36rem;height:.36rem;background:#ffd38b;transform:rotate(45deg);margin-inline:clamp(.75rem,2vw,2rem)}
 .annonce img{width:53px;height:28px;object-fit:cover}
-.annonce strong{color:#fff1b7;font-size:.86rem;text-decoration:underline;text-underline-offset:.16em}
+.annonce strong{color:#fff1b7;text-decoration:underline;text-underline-offset:.2em;margin-inline-start:.35rem}
 .annonce:hover strong{color:white}
-.bandeau-controls{display:flex;gap:.18rem}
-.bandeau-controls[hidden],.bandeau-pause[hidden]{display:none}
-.bandeau-controls button{width:44px;height:44px;padding:0;flex:none;color:white;background:transparent;border:1px solid #ffbaaa;border-radius:2px;line-height:1}
-.bandeau-controls button:hover{background:#771a15}
-.bandeau-pause{font-size:1.1rem}
-.bandeau-next{font-size:1.45rem}
-.bandeau[data-enhanced] .annonce[data-visible]{animation:arrivee-bandeau 560ms ease-out}
-.bandeau[data-enhanced] .annonce[data-exiting]{animation:sortie-bandeau 560ms ease-out;pointer-events:none}
-@keyframes arrivee-bandeau{from{transform:translateX(100%)}to{transform:translateX(0)}}
-@keyframes sortie-bandeau{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.annonce:focus-visible{outline-offset:-3px}
+.bandeau-pause{flex:none;width:44px;height:44px;border:1px solid #ffbaaa;border-radius:2px;color:white;background:transparent;font:700 1rem/1 Arial}
+.bandeau-pause:hover{background:#771a15}
+.bandeau[data-motion] .annonces{overflow:hidden}
+.bandeau[data-motion] .annonces-ruban{animation:ruban-horizontal var(--duree,40s) linear infinite}
+.bandeau[data-pause] .annonces-ruban{animation-play-state:paused}
+@media(hover:hover){.annonces:hover .annonces-ruban{animation-play-state:paused}}
+.bandeau[data-motion] .annonces:has(a:focus-visible){overflow-x:auto}
+.bandeau[data-motion] .annonces:has(a:focus-visible) .annonces-ruban{animation:none}
+.annonces:has(a:focus-visible) [aria-hidden=true]{display:none}
+@keyframes ruban-horizontal{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media(prefers-reduced-motion:reduce){
- .bandeau[data-enhanced] .annonce[data-visible]{animation:none}
- .bandeau[data-enhanced] .annonce[data-exiting]{animation:none;visibility:hidden}
+ .bandeau[data-motion] .annonces-ruban{animation:none}
+ .bandeau[data-motion] .annonces{overflow-x:auto}
+ .annonces-serie[aria-hidden=true]{display:none}
 }
 .home-partners{padding-block:clamp(2rem,4vw,3.8rem) 1rem}
 .partner-list,.partner-strip{list-style:none;padding:0}
@@ -160,16 +163,15 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .partner-list p,.race-photos figcaption{font-size:.92rem;margin-top:.4rem;color:var(--muted)}
 .race-photos img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center 45%}
 @media(max-width:650px){
- .bandeau .wrap{gap:.65rem;min-height:62px}
+ .bandeau .wrap{gap:.5rem;padding-inline:.65rem;min-height:52px}
  .bandeau-label{display:none}
- .annonce{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:.55rem;row-gap:.2rem;font-size:.84rem;padding-block:.36rem}
- .annonce img{width:42px;height:34px;grid-row:1/3;align-self:center}
- .annonce span{align-self:end}
- .annonce strong{font-size:.78rem;align-self:start}
+ .annonce{gap:.5rem;font-size:.85rem}
+ .annonce img{width:44px;height:29px}
+ .annonce strong{display:block;margin:0;font-size:.79rem}
  .partner-list,.race-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
  .journal .band-head{align-items:flex-start;flex-wrap:wrap}
 }
-@media(max-width:370px){.annonce{grid-template-columns:minmax(0,1fr)}.annonce img{display:none}}
+
 
 .journal-topics{display:flex;flex-wrap:wrap;gap:.45rem 1.4rem;margin-bottom:1.55rem;font-weight:bold}
 .journal-topics a{display:inline-flex;align-items:center;min-height:44px}
@@ -190,3 +192,18 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .data-table tr:last-child td{font-weight:bold}
 @media(max-width:720px){.journal-groups{grid-template-columns:1fr}.journal-group>img{max-width:31rem}}
 @media(max-width:380px){.data-table{font-size:.83rem}.data-table :is(th,td):nth-child(even){width:3.85rem}.data-table th,.data-table td{padding-inline:.25rem}}
+
+.feature{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.hospital-photo img{width:100%;height:auto}
+.hospital-photo figcaption,.archive-photo figcaption{font-size:.87rem;line-height:1.45;color:var(--muted);margin-top:.55rem}
+.feature .display{font-size:clamp(2.5rem,4.2vw,4.5rem)}
+.feature .evidence{margin-top:1.3rem;gap:.5rem 1rem}
+.feature .evidence strong{font-size:clamp(2.5rem,4vw,4rem)}
+.support .btn,.partner-invite .btn{flex:none}
+.all-partners{display:inline-block;margin-top:1rem}
+.partners .band-head,.home-partners .band-head{flex-wrap:wrap}
+.partner-invite{border-top:3px solid var(--red);margin-top:2rem;padding:clamp(1.2rem,4vw,3rem);background:#eeeae0;display:flex;align-items:center;justify-content:space-between;gap:1.4rem}
+.partner-invite p{max-width:62ch;margin-top:.7rem}
+.bodycopy .archive-photo{margin:1.1rem 0 0}
+.archive-photo img{width:auto;max-height:30rem}
+@media(max-width:650px){.feature{grid-template-columns:1fr}.feature .hospital-photo{order:2}.partner-invite{align-items:flex-start;flex-direction:column}}
