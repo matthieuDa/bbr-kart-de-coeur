@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://matthieuda.github.io/bbr-kart-de-coeur/sitemap.xml
