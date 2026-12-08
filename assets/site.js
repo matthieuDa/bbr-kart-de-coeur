@@ -43,13 +43,22 @@ if (bandeau) {
   const status = bandeau.querySelector('[role="status"]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
+  let exiting;
   let paused = false;
   let interval;
 
   function showNext(manual) {
-    annonces[active].removeAttribute('data-visible');
+    exiting?.removeAttribute('data-exiting');
+    const previous = annonces[active];
     active = (active + 1) % annonces.length;
     const annonce = annonces[active];
+    previous.removeAttribute('data-visible');
+    if (!motion.matches) {
+      previous.setAttribute('data-exiting', '');
+      previous.inert = true;
+      exiting = previous;
+    }
+    annonce.inert = false;
     annonce.setAttribute('data-visible', '');
     if (manual) status.textContent = `Annonce ${active + 1} sur ${annonces.length}. ${annonce.querySelector('span').textContent}`;
   }
@@ -64,6 +73,9 @@ if (bandeau) {
   if (annonces.length > 1) {
     controls.hidden = false;
     bandeau.dataset.enhanced = '';
+    bandeau.addEventListener('animationend', event => {
+      if (event.animationName === 'sortie-bandeau') event.target.removeAttribute('data-exiting');
+    });
     controls.querySelector('.bandeau-next').addEventListener('click', () => showNext(true));
     pause.addEventListener('click', () => {
       paused = !paused;
