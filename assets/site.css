@@ -123,3 +123,45 @@ h3{font-size:1.24rem;letter-spacing:-.022em}
 .hero-photo img{object-position:center 34%}
 @media(max-width:650px){.hero h1 span{display:block}.hero-photo img{object-position:center 35%}}
 .track-nav[hidden]{display:none}
+
+.top{position:relative}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.bandeau{border-bottom:1px solid #494b44}
+.bandeau .wrap{display:flex;align-items:center;gap:clamp(.65rem,2vw,1.5rem);min-height:54px}
+.bandeau-label{flex:none;padding:.25rem .55rem;border-left:3px solid var(--red-bright);font:var(--race);font-size:1.04rem;letter-spacing:.045em;text-transform:uppercase}
+.annonces{display:grid;align-self:stretch;align-items:center;min-width:0;flex:1}
+.annonce{grid-area:1/1;display:grid;grid-template-columns:53px minmax(0,auto) minmax(0,1fr);align-items:center;gap:clamp(.45rem,1.5vw,1rem);min-height:46px;padding-block:.28rem;visibility:hidden;text-decoration:none;line-height:1.2;font-size:.95rem;font-weight:700}
+.annonce[data-visible]{visibility:visible}
+.annonce img{width:53px;height:28px;object-fit:cover}
+.annonce strong{color:#ffa392;font-size:.86rem;text-decoration:underline;text-underline-offset:.16em}
+.annonce:hover strong{color:white}
+.bandeau-controls{display:flex;gap:.18rem}
+.bandeau-controls[hidden],.bandeau-pause[hidden]{display:none}
+.bandeau-controls button{width:44px;height:44px;padding:0;flex:none;color:white;background:transparent;border:1px solid #686961;border-radius:2px;line-height:1}
+.bandeau-controls button:hover{background:#363733}
+.bandeau-pause{font-size:1.1rem}
+.bandeau-next{font-size:1.45rem}
+.bandeau[data-enhanced] .annonce[data-visible]{animation:arrivee-bandeau 240ms ease-out}
+@keyframes arrivee-bandeau{from{opacity:0;transform:translateY(.3rem)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.bandeau[data-enhanced] .annonce[data-visible]{animation:none}}
+.home-partners{padding-block:clamp(2rem,4vw,3.8rem) 1rem}
+.partner-list,.partner-strip{list-style:none;padding:0}
+.partner-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin-block:0}
+.partner-strip img{object-fit:contain;background:white;width:100%;height:auto;max-height:92px;border:1px solid var(--rule)}
+.partners,.race-archive{padding-block:clamp(2rem,4.6vw,4.6rem);border-top:1px solid var(--rule)}
+.partner-list,.race-photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.85rem,2.4vw,2.5rem);margin-block:1.35rem 0}
+.partner-list li{border-top:2px solid var(--ink);padding-top:.75rem}
+.partner-list img{width:100%;height:auto;max-height:116px;object-fit:contain;background:white;margin-bottom:.75rem;border:1px solid var(--rule)}
+.partner-list p,.race-photos figcaption{font-size:.92rem;margin-top:.4rem;color:var(--muted)}
+.race-photos img{width:100%;height:auto;aspect-ratio:1.65;object-fit:cover;object-position:center 45%}
+@media(max-width:650px){
+ .bandeau .wrap{gap:.65rem;min-height:62px}
+ .bandeau-label{display:none}
+ .annonce{grid-template-columns:42px minmax(0,1fr);grid-template-rows:auto auto;column-gap:.55rem;row-gap:.2rem;font-size:.84rem;padding-block:.36rem}
+ .annonce img{width:42px;height:34px;grid-row:1/3;align-self:center}
+ .annonce span{align-self:end}
+ .annonce strong{font-size:.78rem;align-self:start}
+ .partner-list,.race-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .journal .band-head{align-items:flex-start;flex-wrap:wrap}
+}
+@media(max-width:370px){.annonce{grid-template-columns:minmax(0,1fr)}.annonce img{display:none}}
